@@ -1,0 +1,168 @@
+@import "leaflet/dist/leaflet.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply border border-white/50 bg-white/60 shadow-lg shadow-blue-900/5 backdrop-blur-md;
+  }
+
+  .glass-dark {
+    @apply dark:border-white/10 dark:bg-white/10;
+  }
+
+  .animate-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .animate-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animate-delay-500 {
+    animation-delay: 500ms;
+  }
+
+  .animate-delay-600 {
+    animation-delay: 600ms;
+  }
+
+  .animate-delay-700 {
+    animation-delay: 700ms;
+  }
+
+  .animate-delay-800 {
+    animation-delay: 800ms;
+  }
+
+  .typewriter-cursor::after {
+    content: "|";
+    margin-left: 2px;
+    animation: blink 0.9s step-end infinite;
+    color: #3d5afe;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .roadmap-line {
+    background: linear-gradient(90deg, #3d5afe 0%, #8b5cf6 50%, #3d5afe 100%);
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+}
+
+/* Leaflet Custom Styles */
+.radar-beacon {
+  position: relative;
+  display: block;
+  width: 16px;
+  height: 16px;
+  background-color: #ef4444; /* red */
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.8);
+}
+
+.radar-beacon::before,
+.radar-beacon::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #ef4444;
+  animation: radar-pulse 2s infinite ease-out;
+}
+
+.radar-beacon::after {
+  animation-delay: 1s;
+}
+
+@keyframes radar-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(4.5);
+    opacity: 0;
+  }
+}
+
+.cascade-marker {
+  display: block;
+  width: 12px;
+  height: 12px;
+  background-color: #f59e0b; /* amber */
+  border-radius: 50%;
+  border: 1.5px solid white;
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.8);
+  animation: slow-pulse 3s infinite ease-in-out;
+}
+
+@keyframes slow-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+}
+
+/* Custom styles to prevent leaflet pane issues inside flex layouts */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 0.75rem;
+  z-index: 1;
+}
+
+/* Ensure Leaflet controls don't overlay top level items weirdly */
+.leaflet-top, .leaflet-bottom {
+  z-index: 500 !important;
+}
+
+/* Dark Mode Leaflet Tile Colors */
+.dark .leaflet-tile-container img {
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%) !important;
+}
+
+
+
