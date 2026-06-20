@@ -737,7 +737,8 @@ export default function CitySyncSimulation({ onExitConsole }) {
     };
 
     try {
-      const response = await fetch("http://localhost:8000/api/predict", {
+      const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:8000";
+      const response = await fetch(`${apiUrl}/api/predict`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
